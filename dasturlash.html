@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yolchi - Dasturlash bo‘limi</title>
+<style>
+:root {
+  --primary: #1E3A8A;
+  --secondary: #3B82F6;
+  --accent: #F59E0B;
+  --bg: #F3F4F6;
+  --card-bg: #FFFFFF;
+  --text: #111827;
+  --hover: #E0F2FE;
+}
+* {box-sizing: border-box;}
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+}
+header {
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  color: white;
+  text-align: center;
+  padding: 30px 20px;
+}
+header h1 {
+  margin: 0;
+  font-size: 2.5em;
+}
+header p {
+  margin-top: 10px;
+  font-size: 1.2em;
+  color: #E5E7EB;
+}
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  padding: 30px 20px;
+}
+.card {
+  background-color: var(--card-bg);
+  border-radius: 15px;
+  box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 12px 20px rgba(0,0,0,0.15);
+}
+.card-header {
+  background-color: var(--accent);
+  color: white;
+  padding: 20px;
+  font-weight: bold;
+  text-align: center;
+  font-size: 1.3em;
+}
+.card-body {
+  padding: 20px;
+  display: none;
+  flex-direction: column;
+}
+.card-body p {
+  margin: 10px 0;
+  line-height: 1.6;
+}
+.card-body iframe {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  margin-top: 15px;
+  border-radius: 10px;
+  border: none;
+}
+.toggle-btn {
+  text-align: center;
+  margin-top: 10px;
+  color: var(--secondary);
+  font-weight: bold;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* RESPONSIVE MOBILE */
+@media (max-width: 400px) {
+  .cards-container {
+    grid-template-columns: 1fr;
+  }
+  .card {
+    width: 90%;
+    margin: 0 auto;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Dasturlash bo‘limi</h1>
+  <p>10 ta eng kerakli dasturlash tili va ularni chuqur o‘rganish yo‘llari</p>
+</header>
+
+<div class="cards-container">
+
+  <!-- HTML -->
+  <div class="card">
+    <div class="card-header">HTML</div>
+    <div class="card-body">
+      <p><strong>Asosiy ma’lumot:</strong> Veb-sahifalarning strukturasi uchun asosiy til. HTML orqali sahifa tarkibi, sarlavha, paragraflar, ro‘yxatlar, formalar va media elementlar yaratiladi.</p>
+      <p><strong>O‘rganish muddati:</strong> 1-2 oy (asosiy), 6 oy (chuqur)</p>
+      <p><strong>Asoslari va imkoniyatlari:</strong> Semantic HTML, forms, multimedia, tables, links, SEO uchun taglar.</p>
+      <p><strong>Yaratish mumkin bo‘lgan loyihalar:</strong> Portfel sayt, landing page, blog, interaktiv sahifalar.</p>
+      <p><strong>Pul topish yo‘llari:</strong> Freelance, web dizayn agentliklari, kompaniyada web dasturchi.</p>
+      <iframe src="https://www.youtube.com/embed/pQN-pnXPaVg" title="HTML Video"></iframe>
+    </div>
+    <div class="toggle-btn" onclick="toggleCard(this)">📂 Batafsil</div>
+  </div>
+
+  <!-- CSS -->
+  <div class="card">
+    <div class="card-header">CSS</div>
+    <div class="card-body">
+      <p><strong>Asosiy ma’lumot:</strong> Veb-saytlarni dizayn qilish va vizual interaktivlik qo‘shish uchun ishlatiladi.</p>
+      <p><strong>O‘rganish muddati:</strong> 1-3 oy (asosiy), 6-12 oy (chuqur)</p>
+      <p><strong>Asoslari va imkoniyatlari:</strong> Selektorlar, box model, flexbox, grid, animatsiyalar, responsiv dizayn, theme yaratish.</p>
+      <p><strong>Yaratish mumkin bo‘lgan loyihalar:</strong> Shaxsiy sayt, portfel, interaktiv landing page, UI dizayn.</p>
+      <p><strong>Pul topish yo‘llari:</strong> Freelance, kompaniyada frontend dizayner/dasturchi, startup.</p>
+      <iframe src="https://www.youtube.com/embed/yfoY53QXEnI" title="CSS Video"></iframe>
+    </div>
+    <div class="toggle-btn" onclick="toggleCard(this)">📂 Batafsil</div>
+  </div>
+
+  <!-- Python -->
+  <div class="card">
+    <div class="card-header">Python</div>
+    <div class="card-body">
+      <p><strong>Asosiy ma’lumot:</strong> Yuqori darajadagi, oson o‘rganiladigan dasturlash tili. Web, AI, data science, avtomatlashtirish uchun ishlatiladi.</p>
+      <p><strong>O‘rganish muddati:</strong> 3-6 oy (asosiy), 1-2 yil (chuqur)</p>
+      <p><strong>Asoslari va imkoniyatlari:</strong> Funksiyalar, OOP, kutubxonalar (NumPy, Pandas, Flask, Django), ma’lumotlar bazasi bilan ishlash, APIlar bilan integratsiya.</p>
+      <p><strong>Yaratish mumkin bo‘lgan loyihalar:</strong> Web ilovalar, botlar, AI loyihalar, ma’lumotlar tahlili va vizualizatsiyasi.</p>
+      <p><strong>Pul topish yo‘llari:</strong> Freelance, kompaniyada dasturchi, AI startuplar, online kurslar yaratish.</p>
+      <iframe src="https://www.youtube.com/embed/rfscVS0vtbw" title="Python Video"></iframe>
+    </div>
+    <div class="toggle-btn" onclick="toggleCard(this)">📂 Batafsil</div>
+  </div>
+
+  <!-- JavaScript -->
+  <div class="card">
+    <div class="card-header">JavaScript</div>
+    <div class="card-body">
+      <p><strong>Asosiy ma’lumot:</strong> Veb-sahifalarga interaktivlik qo‘shish uchun asosiy dasturlash tili.</p>
+      <p><strong>O‘rganish muddati:</strong> 2-4 oy (asosiy), 1 yil (chuqur)</p>
+      <p><strong>Asoslari va imkoniyatlari:</strong> DOM manipulyatsiyasi, ES6+, API ishlash, frontend frameworklar (React, Vue, Angular).</p>
+      <p><strong>Yaratish mumkin bo‘lgan loyihalar:</strong> Veb ilovalar, o‘yinlar, interaktiv saytlar, mobil web app.</p>
+      <p><strong>Pul topish yo‘llari:</strong> Freelance, frontend dasturchi, startup.</p>
+      <iframe src="https://www.youtube.com/embed/W6NZfCO5SIk" title="JavaScript Video"></iframe>
+    </div>
+    <div class="toggle-btn" onclick="toggleCard(this)">📂 Batafsil</div>
+  </div>
+
+  <!-- Java -->
+  <div class="card">
+    <div class="card-header">Java</div>
+    <div class="card-body">
+      <p><strong>Asosiy ma’lumot:</strong> Platformadan mustaqil, kuchli dasturlash tili. Mobil (Android) va web backend uchun ishlatiladi.</p>
+      <p><strong>O‘rganish muddati:</strong> 4-6 oy (asosiy), 1-2 yil (chuqur)</p>
+      <p><strong>Asoslari va imkoniyatlari:</strong> OOP, multithreading, Java Frameworklar (Spring), Android ilova yaratish.</p>
+      <p><strong>Yaratish mumkin bo‘lgan loyihalar:</strong> Android ilovalar, web ilovalar, desktop dasturlar, backend tizimlar.</p>
+      <p><strong>Pul topish yo‘llari:</strong> Kompaniyada Java dasturchi, freelance, startup.</p>
+      <iframe src="https://www.youtube.com/embed/grEKMHGYyns" title="Java Video"></iframe>
+    </div>
+    <div class="toggle-btn" onclick="toggleCard(this)">📂 Batafsil</div>
+  </div>
+
+  <!-- C++ -->
+  <div class="card">
+    <div class="card-header">C++</div>
+    <div class="card-body">
+      <p><strong>Asosiy ma’lumot:</strong> Yuqori samarali tizim dasturlash tili. O‘yinlar, desktop va server ilovalar uchun ishlatiladi.</p>
+      <p><strong>O‘rganish muddati:</strong> 6-12 oy (asosiy), 2-3 yil (chuqur)</p>
+      <p><strong>Asoslari va imkoniyatlari:</strong> OOP, memory management, STL, algoritmlar, tizim dasturlash.</p>
+      <p><strong>Yaratish mumkin bo‘lgan loyihalar:</strong> O‘yinlar, tizim dasturlari, desktop ilovalar.</p>
+      <p><strong>Pul topish yo‘llari:</strong> Kompaniyada tizim dasturchi, o‘yin kompaniyalari, freelance.</p>
+      <iframe src="https://www.youtube.com/embed/vLnPwxZdW4Y" title="C++ Video"></iframe>
+    </div>
+    <div class="toggle-btn" onclick="toggleCard(this)">📂 Batafsil</div>
+  </div>
+
+  <!-- PHP -->
+  <div class="card">
+    <div class="card-header">PHP</div>
+    <div class="card-body">
+      <p><strong>Asosiy ma’lumot:</strong> Server tarafida ishlovchi dasturlash tili. Web ilovalar, sayt backend yaratishda ishlatiladi.</p>
+      <p><strong>O‘rganish muddati:</strong> 2-4 oy (asosiy), 1 yil (chuqur)</p>
+      <p><strong>Asoslari va imkoniyatlari:</strong> MySQL bilan ishlash, form processing, CMSlar (WordPress, Laravel).</p>
+      <p><strong>Yaratish mumkin bo‘lgan loyihalar:</strong> Web ilovalar, e-commerce saytlar, CMS loyihalar.</p>
+      <p><strong>Pul topish yo‘llari:</strong> Freelance, kompaniyada backend dasturchi, startup.</p>
+      <iframe src="https://www.youtube.com/embed/OK_JCtrrv-c" title="PHP Video"></iframe>
+    </div>
+    <div class="toggle-btn" onclick="toggleCard(this)">📂 Batafsil</div>
+  </div>
+
+  <!-- SQL -->
+  <div class="card">
+    <div class="card-header">SQL</div>
+    <div class="card-body">
+      <p><strong>Asosiy ma’lumot:</strong> Ma’lumotlar bazasi bilan ishlash uchun til. Ma’lumotlarni yaratish, o‘qish, yangilash va o‘chirish mumkin.</p>
+      <p><strong>O‘rganish muddati:</strong> 1-3 oy (asosiy), 6-12 oy (chuqur)</p>
+      <p><strong>Asoslari va imkoniyatlari:</strong> SELECT, JOIN, GROUP BY, indexlar, optimizatsiya.</p>
+      <p><strong>Yaratish mumkin bo‘lgan loyihalar:</strong> CRM, e-commerce, ma’lumotlar bazasi tizimlari.</p>
+      <p><strong>Pul topish yo‘llari:</strong> Data analyst, backend dasturchi, freelance.</p>
+      <iframe src="https://www.youtube.com/embed/h0e3EYyGMi8" title="SQL Video"></iframe>
+    </div>
+    <div class="toggle-btn" onclick="toggleCard(this)">📂 Batafsil</div>
+  </div>
+
+  <!-- Ruby -->
+  <div class="card">
+    <div class="card-header">Ruby</div>
+    <div class="card-body">
+      <p><strong>Asosiy ma’lumot:</strong> Oson o‘rganiladigan, web ilovalar yaratishga yo‘naltirilgan dasturlash tili. Asosan Ruby on Rails framework bilan ishlatiladi.</p>
+      <p><strong>O‘rganish muddati:</strong> 2-4 oy (asosiy), 1 yil (chuqur)</p>
+      <p><strong>Asoslari va imkoniyatlari:</strong> OOP, Rails framework, web APIlar, gemlar bilan ishlash.</p>
+      <p><strong>Yaratish mumkin bo‘lgan loyihalar:</strong> Web ilovalar, startup MVPlar, blog platformalar.</p>
+      <p><strong>Pul topish yo‘llari:</strong> Freelance, kompaniyada web dasturchi, startup.</p>
+      <iframe src="https://www.youtube.com/embed/t_ispmWmdjY" title="Ruby Video"></iframe>
+    </div>
+    <div class="toggle-btn" onclick="toggleCard(this)">📂 Batafsil</div>
+  </div>
+
+  <!-- Go -->
+  <div class="card">
+    <div class="card-header">Go (Golang)</div>
+    <div class="card-body">
+      <p><strong>Asosiy ma’lumot:</strong> Yuqori samarali va tezkor server dasturlash tili. Web serverlar va mikroxizmatlar yaratish uchun ideal.</p>
+      <p><strong>O‘rganish muddati:</strong> 2-4 oy (asosiy), 1 yil (chuqur)</p>
+      <p><strong>Asoslari va imkoniyatlari:</strong> Gorutinalar, channel, web server yaratish, APIlar.</p>
+      <p><strong>Yaratish mumkin bo‘lgan loyihalar:</strong> Web backend, mikroxizmatlar, API serverlar.</p>
+      <p><strong>Pul topish yo‘llari:</strong> Freelance, kompaniyada backend dasturchi, startup.</p>
+      <iframe src="https://www.youtube.com/embed/YS4e4q9oBaU" title="Go Video"></iframe>
+    </div>
+    <div class="toggle-btn" onclick="toggleCard(this)">📂 Batafsil</div>
+  </div>
+
+</div>
+
+<script>
+function toggleCard(btn) {
+  const body = btn.previousElementSibling;
+  body.style.display = body.style.display === 'flex' ? 'none' : 'flex';
+}
+</script>
+
+</body>
+</html>

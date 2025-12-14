@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anti-Stress Bo‘limi</title>
+<style>
+body {
+  margin:0;
+  font-family:'Segoe UI', sans-serif;
+  background: linear-gradient(135deg,#6EE7B7,#3B82F6);
+  color:white;
+  overflow-x:hidden;
+}
+.anti-stress-section {
+  padding:50px 20px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+h2 {font-size:2em; margin-bottom:10px;}
+p {font-size:1.2em;}
+button {
+  margin:15px 10px;
+  padding:15px 30px;
+  font-size:1.1em;
+  border:none;
+  border-radius:12px;
+  background-color:#F59E0B;
+  color:white;
+  cursor:pointer;
+  transition: transform 0.2s;
+}
+button:hover {transform: scale(1.1);}
+
+/* FLOATING ELEMENTS */
+.floating {
+  position:absolute;
+  border-radius:50%;
+  opacity:0.7;
+  animation: float infinite ease-in-out;
+}
+
+/* FLOAT ANIMATION */
+@keyframes float {
+  0% {transform: translateY(0) rotate(0deg);}
+  50% {transform: translateY(-50px) rotate(180deg);}
+  100% {transform: translateY(0) rotate(360deg);}
+}
+
+/* BREATH ANIMATION */
+#breath-circle {
+  width:150px;
+  height:150px;
+  margin:30px auto;
+  border-radius:50%;
+  background: rgba(255,255,255,0.3);
+  animation: pulse 4s infinite;
+}
+@keyframes pulse {
+  0% {transform: scale(1);}
+  50% {transform: scale(1.5);}
+  100% {transform: scale(1);}
+}
+
+/* RESPONSIVE */
+@media (max-width:480px){
+  h2 {font-size:1.6em;}
+  p {font-size:1em;}
+  button {padding:12px 25px; font-size:1em;}
+  #breath-circle {width:120px; height:120px;}
+}
+</style>
+</head>
+<body>
+
+<div class="anti-stress-section">
+  <h2>🧘 Anti-Stress Bo‘limi</h2>
+  <p>Stressni kamaytirish va kayfiyatni ko‘tarish uchun interaktiv mini o‘yinlar</p>
+
+  <!-- Floating Elements Container -->
+  <div id="floating-container" style="width:100%; height:300px; position:relative; margin-top:30px;"></div>
+
+  <!-- Mini Games Buttons -->
+  <button onclick="relaxGame()">🎲 Tasodifiy Maslahat</button>
+  <button onclick="colorClickGame()">🌈 Rangli Click & Chill</button>
+  <button onclick="startBreath()">💨 Nafas Mashqi</button>
+
+  <div id="game-text" style="margin-top:20px; font-size:1.2em; min-height:30px;"></div>
+  <div id="breath-circle" style="display:none;"></div>
+</div>
+
+<script>
+// FLOATING ELEMENTS
+const floatingContainer = document.getElementById('floating-container');
+for(let i=0;i<40;i++){
+  const elem = document.createElement('div');
+  elem.className = 'floating';
+  const size = Math.random()*30+10;
+  elem.style.width = elem.style.height = size+'px';
+  elem.style.backgroundColor = `hsl(${Math.random()*360},70%,70%)`;
+  elem.style.left = Math.random()*90+'%';
+  elem.style.top = Math.random()*90+'%';
+  elem.style.animationDuration = (4+Math.random()*4)+'s';
+  floatingContainer.appendChild(elem);
+}
+
+// MINI RELAX GAME
+function relaxGame(){
+  const messages = [
+    "Chuqur nafas oling 🫁",
+    "Ko‘zlaringizni yuming va 10 soniya dam oling 🌿",
+    "Ranglarni tomosha qiling va tinchlaning 🌈",
+    "Bir necha qadam yurib chiqing 🚶‍♂️",
+    "Sevimli musiqa tinglang 🎵",
+    "Ijobiy fikrlarni yozing ✍️",
+    "Tabassum qiling 😄",
+    "5 daqiqa meditatsiya qiling 🧘‍♂️"
+  ];
+  const msg = messages[Math.floor(Math.random()*messages.length)];
+  document.getElementById('game-text').innerText = msg;
+  document.getElementById('breath-circle').style.display='none';
+}
+
+// COLOR CLICK GAME
+function colorClickGame(){
+  const colors = ["#F87171","#FBBF24","#34D399","#60A5FA","#A78BFA"];
+  const bubble = document.createElement('div');
+  const size = 30 + Math.random()*20;
+  bubble.style.width = bubble.style.height = size+'px';
+  bubble.style.borderRadius = '50%';
+  bubble.style.backgroundColor = colors[Math.floor(Math.random()*colors.length)];
+  bubble.style.position = 'absolute';
+  bubble.style.left = Math.random()*80+'%';
+  bubble.style.top = Math.random()*80+'%';
+  bubble.style.cursor = 'pointer';
+  bubble.style.boxShadow = '0 0 10px rgba(0,0,0,0.3)';
+  bubble.onclick = function(){
+    this.remove();
+    document.getElementById('game-text').innerText = "👍 Ajoyib! Kayfiyatingiz ko‘tarildi!";
+  };
+  floatingContainer.appendChild(bubble);
+  document.getElementById('breath-circle').style.display='none';
+  setTimeout(()=>{bubble.remove()},5000);
+}
+
+// BREATHING EXERCISE
+function startBreath(){
+  document.getElementById('breath-circle').style.display='block';
+  document.getElementById('game-text').innerText = "💨 Ekranga qarang va chuqur nafas oling...";
+}
+
+</script>
+
+</body>
+</html>

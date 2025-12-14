@@ -1,0 +1,184 @@
+/* ============================= */
+/* 🌈 RANGLAR VA TEMA O‘ZGARISHI */
+/* ============================= */
+:root {
+  --bg: #0f172a;
+  --text: #e5e7eb;
+  --card: #1e293b;
+  --accent: #38bdf8;
+}
+
+.light {
+  --bg: #f8fafc;
+  --text: #0f172a;
+  --card: #e2e8f0;
+  --accent: #0284c7;
+}
+
+/* ============================= */
+/* 🌟 GLOBAL STIL */
+/* ============================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* ============================= */
+/* 🌌 ORQA FON ANIMATSIYASI */
+/* ============================= */
+.bg {
+  position: fixed;
+  inset: 0;
+  background:
+    linear-gradient(120deg, #020617cc, #1e1b4bcc),
+    url("hero-bg.jpg") center / cover no-repeat;
+  animation: bgZoom 20s ease-in-out infinite alternate;
+  z-index: -2;
+}
+
+@keyframes bgZoom {
+  from { transform: scale(1) translate(0,0); }
+  to { transform: scale(1.15) translate(-25px,-25px); }
+}
+
+.bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 30%, #38bdf820, transparent 40%),
+    radial-gradient(circle at 80% 70%, #0ea5e920, transparent 40%);
+  animation: float 12s ease-in-out infinite alternate;
+}
+
+@keyframes float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-40px); }
+}
+
+/* ============================= */
+/* 🔝 HEADER */
+/* ============================= */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+}
+
+.logo {
+  width: 140px;
+  height: 45px;
+  border: 2px dashed var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  font-weight: bold;
+}
+
+.toggle {
+  cursor: pointer;
+  border: 1px solid var(--accent);
+  padding: 8px 14px;
+  border-radius: 20px;
+}
+
+/* ============================= */
+/* 🏆 HERO BO‘LIMI */
+/* ============================= */
+.hero {
+  text-align: center;
+  margin-top: 80px;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  color: var(--accent);
+}
+
+.typing {
+  margin-top: 15px;
+  font-size: 1.3rem;
+  min-height: 30px;
+}
+
+/* ============================= */
+/* 📦 KARTOCHKALAR KONTEYNERI */
+/* ============================= */
+.cards-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  padding: 40px 20px;
+}
+
+/* ============================= */
+/* 📦 KARTOCHKALAR DIZAYNI */
+/* ============================= */
+.card {
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  color: #fff;
+  padding: 30px 20px;
+  border-radius: 20px;
+  width: 250px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  transition: transform 0.3s, box-shadow 0.3s;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+.card h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.card p {
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.card .btn {
+  display: inline-block;
+  padding: 8px 20px;
+  background: #fff;
+  color: #2575fc;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background 0.3s, color 0.3s;
+}
+
+.card .btn:hover {
+  background: #2575fc;
+  color: #fff;
+}
+
+/* ============================= */
+/* 📄 BO‘LIMLAR */
+.section {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+/* ============================= */
+/* 🔚 FOOTER */
+footer {
+  text-align: center;
+  padding: 30px;
+  opacity: 0.7;
+}

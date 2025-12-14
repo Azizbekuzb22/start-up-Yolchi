@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yolchi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 🌌 ORQA FON -->
+  <div class="bg"></div>
+
+  <!-- 🔝 HEADER -->
+  <header>
+    <div class="logo">Yolchi</div>
+    <div class="toggle">🌙</div>
+  </header>
+
+  <!-- 🏆 HERO -->
+  <section class="hero">
+    <h1>Yolchi</h1>
+    <p>Bilim sari yo‘lda senga hamroh.</p>
+  </section>
+
+  <!-- 📦 BO‘LIM KARTOCHKALARI -->
+  <div class="cards-container">
+    <div class="card" onclick="showSection('programming')">
+      <h3>💻 Dasturlash</h3>
+      <p>Tillar, yo‘nalishlar, o‘rganish rejalar va kelajak kasblar.</p>
+      <a href="dasturlash.html" class="btn">O‘rganish</a>
+    </div>
+
+    <div class="card" onclick="showSection('anti-stress')">
+      <h3>🧠 Anti-Stress</h3>
+      <p>Mini o‘yinlar, dam olish va miyani qayta yuklash.</p>
+      <a href="anti.html" class="btn">Boshlash</a>
+    </div>
+
+    <div class="card" onclick="showSection('recommendations')">
+      <h3>📚 Tavsiyalar</h3>
+      <p>Kitoblar, filmlar va foydali manbalar.</p>
+      <a href="kitob.html" class="btn">Ko‘rish</a>
+    </div>
+  </div>
+
+  <!-- BO‘LIMLAR -->
+  <section id="programming" class="section" style="display:none;">
+    <h2>Dasturlash bo‘limi</h2>
+    <p>Python, JavaScript va HTML/CSS darslari.</p>
+  </section>
+
+  <section id="anti-stress" class="section" style="display:none;">
+    <h2>Anti-Stress bo‘limi</h2>
+    <p>Mini o‘yinlar va dam olish uchun kontent.</p>
+  </section>
+
+  <section id="recommendations" class="section" style="display:none;">
+    <h2>Tavsiyalar bo‘limi</h2>
+    <p>Kitoblar, filmlar va foydali resurslar.</p>
+  </section>
+
+  <!-- 🔚 FOOTER -->
+  <footer>
+    © 2025 Yolchi. Barcha huquqlar himoyalangan.
+  </footer>
+
+  <script src="aziz.js"></script>
+</body>
+</html>
